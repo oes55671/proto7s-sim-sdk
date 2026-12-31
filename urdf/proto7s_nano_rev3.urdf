@@ -1,0 +1,120 @@
+<?xml version="1.0"?>
+<robot name="proto7s_nano_rev3">
+  <material name="al_dark"><color rgba="0.13 0.15 0.18 1.0"/></material>
+  <material name="al_silver"><color rgba="0.80 0.83 0.87 1.0"/></material>
+  <material name="carbon_3k"><color rgba="0.08 0.09 0.11 1.0"/></material>
+  <material name="qc52_gold"><color rgba="0.76 0.64 0.36 1.0"/></material>
+
+  <link name="world"/>
+  <joint name="world_to_base" type="fixed">
+    <parent link="world"/><child link="base_link"/><origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Base Clamp + Rear ControlBox + J1 Housing -->
+  <link name="base_link">
+    <inertial><origin xyz="-0.03 0 0.055"/><mass value="1.45"/><inertia ixx="0.008" ixy="0" ixz="0" iyy="0.010" iyz="0" izz="0.012"/></inertial>
+    <visual><geometry><mesh filename="package://proto7s_ros2_description/meshes/P7S_R3_01_ProtoBase_Clamp.stl"/></geometry><material name="al_dark"/></visual>
+    <visual><origin xyz="-0.11 0 0.035"/><geometry><mesh filename="package://proto7s_ros2_description/meshes/P7S_R3_02_ControlBox_Body.stl"/></geometry><material name="al_silver"/></visual>
+    <visual><origin xyz="0 0 0.025"/><geometry><mesh filename="package://proto7s_ros2_description/meshes/P7S_R3_05_J1_Base_Housing.stl"/></geometry><material name="al_dark"/></visual>
+    <collision><origin xyz="0 0 0.06"/><geometry><cylinder radius="0.072" length="0.12"/></geometry></collision>
+  </link>
+
+  <!-- J1: RobStride 01 (17 Nm) -->
+  <joint name="joint1" type="revolute">
+    <parent link="base_link"/><child link="link1_yoke"/>
+    <origin xyz="0 0 0.115" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="-2.96" upper="2.96" effort="17.0" velocity="4.0"/>
+    <dynamics damping="0.2" friction="0.1"/>
+  </joint>
+  <link name="link1_yoke">
+    <inertial><origin xyz="0 0 0.048"/><mass value="0.58"/><inertia ixx="0.002" ixy="0" ixz="0" iyy="0.002" iyz="0" izz="0.0015"/></inertial>
+    <visual><geometry><mesh filename="package://proto7s_ros2_description/meshes/P7S_R3_06_J1_Yoke.stl"/></geometry><material name="al_silver"/></visual>
+    <collision><origin xyz="0 0 0.048"/><geometry><box size="0.095 0.110 0.095"/></geometry></collision>
+  </link>
+
+  <!-- J2: RobStride 01 (17 Nm peak / 6 Nm rated) + REV 3.2 Coaxial SWP-B Torsion Spring (k=2.60 Nm/rad, ref=-1.5708 rad) — Upper Arm 240.0 mm -->
+  <joint name="joint2" type="revolute">
+    <parent link="link1_yoke"/><child link="link2_upper_arm"/>
+    <origin xyz="0 0 0.095" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-1.92" upper="1.92" effort="17.0" velocity="4.0"/>
+    <dynamics damping="1.20" friction="0.1"/>
+  </joint>
+  <link name="link2_upper_arm">
+    <inertial><origin xyz="0 0 0.120"/><mass value="0.82"/><inertia ixx="0.005" ixy="0" ixz="0" iyy="0.005" iyz="0" izz="0.0008"/></inertial>
+    <visual><geometry><mesh filename="package://proto7s_ros2_description/meshes/P7S_R3_07_J2_Shoulder_Cam.stl"/></geometry><material name="al_silver"/></visual>
+    <visual><origin xyz="0 0 0.120"/><geometry><mesh filename="package://proto7s_ros2_description/meshes/P7S_R3_09_Upper_CF_Tube.stl"/></geometry><material name="carbon_3k"/></visual>
+    <collision><origin xyz="0 0 0.120"/><geometry><cylinder radius="0.024" length="0.240"/></geometry></collision>
+  </link>
+
+  <!-- J3: RobStride 00 (14 Nm) — Upper Roll -->
+  <joint name="joint3" type="revolute">
+    <parent link="link2_upper_arm"/><child link="link3_elbow_housing"/>
+    <origin xyz="0 0 0.240" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="-2.96" upper="2.96" effort="14.0" velocity="4.5"/>
+    <dynamics damping="0.15" friction="0.08"/>
+  </joint>
+  <link name="link3_elbow_housing">
+    <inertial><origin xyz="0.016 0 0"/><mass value="0.46"/><inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/></inertial>
+    <visual><geometry><mesh filename="package://proto7s_ros2_description/meshes/P7S_R3_10_J3_J4_Elbow_Fork.stl"/></geometry><material name="al_silver"/></visual>
+    <collision><origin xyz="0.016 0 0"/><geometry><cylinder radius="0.036" length="0.080"/></geometry></collision>
+  </link>
+
+  <!-- J4: RobStride 00 (14 Nm) — Forearm 200.0 mm -->
+  <joint name="joint4" type="revolute">
+    <parent link="link3_elbow_housing"/><child link="link4_forearm"/>
+    <origin xyz="0.016 0 0" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-2.09" upper="2.09" effort="14.0" velocity="4.5"/>
+    <dynamics damping="0.15" friction="0.08"/>
+  </joint>
+  <link name="link4_forearm">
+    <inertial><origin xyz="0 0 0.100"/><mass value="0.54"/><inertia ixx="0.003" ixy="0" ixz="0" iyy="0.003" iyz="0" izz="0.0005"/></inertial>
+    <visual><origin xyz="0 0 0.100"/><geometry><mesh filename="package://proto7s_ros2_description/meshes/P7S_R3_11_Forearm_CF_Tube.stl"/></geometry><material name="carbon_3k"/></visual>
+    <collision><origin xyz="0 0 0.100"/><geometry><cylinder radius="0.020" length="0.200"/></geometry></collision>
+  </link>
+
+  <!-- J5: Feetech STS3215 7.4V (1.91 Nm stall / 0.49 Nm rated) — Wrist Yaw -->
+  <joint name="joint5" type="revolute">
+    <parent link="link4_forearm"/><child link="link5_wrist_pitch"/>
+    <origin xyz="0 0 0.200" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="-2.96" upper="2.96" effort="1.91" velocity="5.0"/>
+    <dynamics damping="0.05" friction="0.03"/>
+  </joint>
+  <link name="link5_wrist_pitch">
+    <inertial><origin xyz="0 0 0.025"/><mass value="0.105"/><inertia ixx="0.00014" ixy="0" ixz="0" iyy="0.00014" iyz="0" izz="0.00014"/></inertial>
+    <visual><geometry><mesh filename="package://proto7s_ros2_description/meshes/P7S_R3_12_J5_Wrist_Pitch.stl"/></geometry><material name="al_silver"/></visual>
+    <collision><origin xyz="0 0 0.025"/><geometry><cylinder radius="0.026" length="0.050"/></geometry></collision>
+  </link>
+
+  <!-- J6: Feetech STS3215 7.4V (1.91 Nm stall / 0.49 Nm rated) — Wrist Pitch (REV 3.2 MJF PA12-CF) -->
+  <joint name="joint6" type="revolute">
+    <parent link="link5_wrist_pitch"/><child link="link6_wrist_roll"/>
+    <origin xyz="0 0 0.047" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-2.09" upper="2.09" effort="1.91" velocity="5.0"/>
+    <dynamics damping="0.05" friction="0.03"/>
+  </joint>
+  <link name="link6_wrist_roll">
+    <inertial><origin xyz="0 0 0.030"/><mass value="0.088"/><inertia ixx="0.00010" ixy="0" ixz="0" iyy="0.00010" iyz="0" izz="0.00010"/></inertial>
+    <visual><geometry><mesh filename="package://proto7s_ros2_description/meshes/P7S_R3_13_J6_Wrist_Roll.stl"/></geometry><material name="al_silver"/></visual>
+    <collision><origin xyz="0 0 0.030"/><geometry><cylinder radius="0.026" length="0.055"/></geometry></collision>
+  </link>
+
+  <!-- J7: Feetech STS3215 7.4V (1.91 Nm stall / 0.49 Nm rated) — Wrist Roll + QC52 Master (REV 3.2 MJF PA12-CF) -->
+  <joint name="joint7" type="revolute">
+    <parent link="link6_wrist_roll"/><child link="qc52_flange"/>
+    <origin xyz="0 0 0.058" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="-3.14" upper="3.14" effort="1.91" velocity="5.5"/>
+    <dynamics damping="0.03" friction="0.02"/>
+  </joint>
+  <link name="qc52_flange">
+    <inertial><origin xyz="0 0 0.025"/><mass value="0.095"/><inertia ixx="0.00009" ixy="0" ixz="0" iyy="0.00009" iyz="0" izz="0.00009"/></inertial>
+    <visual><geometry><mesh filename="package://proto7s_ros2_description/meshes/P7S_R3_14_QC52_Master.stl"/></geometry><material name="qc52_gold"/></visual>
+    <visual><origin xyz="0 0 0.015"/><geometry><mesh filename="package://proto7s_ros2_description/meshes/P7S_R3_16_G1_Main_Body.stl"/></geometry><material name="al_dark"/></visual>
+    <collision><origin xyz="0 0 0.025"/><geometry><cylinder radius="0.028" length="0.055"/></geometry></collision>
+  </link>
+
+  <!-- TCP Frame: exact R600.0 mm (240 + 200 + 160) -->
+  <joint name="qc52_to_tcp" type="fixed">
+    <parent link="qc52_flange"/><child link="tcp_link"/><origin xyz="0 0 0.055" rpy="0 0 0"/>
+  </joint>
+  <link name="tcp_link"/>
+</robot>
