@@ -1,5 +1,10 @@
 # Proto-7S Nano — Public Simulation & AI SDK (`proto7s-sim-sdk`)
 
+[![Tests](https://img.shields.io/badge/pytest-4%2F4%20passing-16a34a.svg)](tests/test_sdk.py)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![ROS 2](https://img.shields.io/badge/ROS_2-Humble%20%7C%20Jazzy-22314E.svg)](urdf/proto7s_nano_rev3.urdf)
+[![LeRobot](https://img.shields.io/badge/LeRobot-v2.1%20Parquet-F59E0B.svg)](https://proto-7s-nano.web.app/en.html)
+
 > **Pre-Prototype Open-Source SDK** for [Proto-7S Nano REV 3.2](https://proto-7s-nano.web.app/en.html) — a 7-DoF hybrid desktop manipulator (lower `J1–J4` RobStride QDD + coaxial J2 counterbalance spring, upper `J5–J7` geared servos, ROS 2 & LeRobot v2.1).
 >
 > **Note**: Physical EVT Unit #1 has not been built yet. This public SDK contains only open simulation assets, ROS 2 URDF/SRDF, and 6 self-normalized CPU ONNX `ACT v9` policies so researchers can inspect and benchmark the platform in 30 seconds. Proprietary mechanical STEP/PCB/firmware files remain private.
