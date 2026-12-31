@@ -1,6 +1,6 @@
 # Proto-7S Nano — Public Simulation & AI SDK (`proto7s-sim-sdk`)
 
-[![Tests](https://img.shields.io/badge/pytest-4%2F4%20passing-16a34a.svg)](tests/test_sdk.py)
+[![SDK CI](https://github.com/oes55671/proto7s-sim-sdk/actions/workflows/main.yml/badge.svg)](https://github.com/oes55671/proto7s-sim-sdk/actions/workflows/main.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![ROS 2](https://img.shields.io/badge/ROS_2-Humble%20%7C%20Jazzy-22314E.svg)](urdf/proto7s_nano_rev3.urdf)
 [![LeRobot](https://img.shields.io/badge/LeRobot-v2.1%20Parquet-F59E0B.svg)](https://proto-7s-nano.web.app/en.html)
