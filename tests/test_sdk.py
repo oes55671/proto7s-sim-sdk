@@ -71,3 +71,22 @@ def test_no_proprietary_hardware_files_leaked():
     for p in ROOT.rglob("*"):
         if p.is_file():
             assert p.suffix.lower() not in forbidden_exts, f"Proprietary file leaked: {p}"
+
+
+def test_urdf_camera_mount_frames():
+    root = ET.parse(URDF_PATH).getroot()
+    links = {l.attrib["name"] for l in root.findall("link")}
+    assert "wrist_cam_link" in links, "Missing wrist_cam_link in URDF"
+    assert "overhead_cam_link" in links, "Missing overhead_cam_link in URDF"
+
+
+def test_qc52_custom_hand_interface_doc_and_dual_arm_benchmark():
+    doc = ROOT / "docs" / "QC52_CUSTOM_HAND_INTERFACE.md"
+    assert doc.exists(), "Missing QC52 custom hand mounting spec"
+    assert "Ø38.0 mm" in doc.read_text(encoding="utf-8")
+
+    import sys
+    sys.path.insert(0, str(ROOT / "examples"))
+    from dual_arm_benchmark import run_dual_arm_benchmark
+    res = run_dual_arm_benchmark(iters=50)
+    assert res["mean_ms"] < 5.0 and res["p99_ms"] < 10.0

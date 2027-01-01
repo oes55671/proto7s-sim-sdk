@@ -117,4 +117,16 @@
     <parent link="qc52_flange"/><child link="tcp_link"/><origin xyz="0 0 0.055" rpy="0 0 0"/>
   </joint>
   <link name="tcp_link"/>
+
+  <!-- Built-in Wrist Camera Mount (1080p USB RGB / RGB-D compatible, Isaac Lab & MuJoCo ready) -->
+  <joint name="qc52_to_wrist_cam" type="fixed">
+    <parent link="qc52_flange"/><child link="wrist_cam_link"/><origin xyz="0.036 0 0.018" rpy="0 -0.35 0"/>
+  </joint>
+  <link name="wrist_cam_link"/>
+
+  <!-- Built-in Overhead Workspace Camera Frame (LeRobot v2.1 dual-camera standard) -->
+  <joint name="world_to_overhead_cam" type="fixed">
+    <parent link="world"/><child link="overhead_cam_link"/><origin xyz="0.34 0 0.88" rpy="0 1.5708 0"/>
+  </joint>
+  <link name="overhead_cam_link"/>
 </robot>

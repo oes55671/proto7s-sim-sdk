@@ -22,9 +22,10 @@ python examples/quickstart_benchmark.py
 ```
 
 ## Included Assets
-- `urdf/proto7s_nano_rev3.urdf` & `urdf/proto7s_nano.srdf` — ROS 2 / MoveIt 2 kinematic model (`R600.0 mm`, `7-DoF`, `STS3215 @ 7.4V = ~0.49 Nm rated / 1.91 Nm stall`)
+- `urdf/proto7s_nano_rev3.urdf` & `urdf/proto7s_nano.srdf` — ROS 2 / MoveIt 2 kinematic model (`R600.0 mm`, `7-DoF`, `STS3215 @ 7.4V = ~0.49 Nm rated / 1.91 Nm stall`) + **built-in `wrist_cam_link` & `overhead_cam_link` frames** (Isaac Lab / MuJoCo RGB-D ready)
+- `docs/QC52_CUSTOM_HAND_INTERFACE.md` — Open `4×M4` (`Ø38.0 mm` PCD) mechanical & 8-pin pogo electrical spec for custom research hands
 - `models/*.onnx` (with external `.onnx.data` weights) — 6 self-normalized `ACT v9` CPU ONNX policies (`qc52_dock`, `wipe_surface`, `drawer`, `peginhole`, `sim2real_v2`, `stack_blocks`)
-- `examples/quickstart_benchmark.py` — Zero-dependency CPU ONNX latency & output shape verifier (`6/6 PASS`)
+- `examples/quickstart_benchmark.py` & `examples/dual_arm_benchmark.py` — Single-arm & **bimanual 2-arm simultaneous CPU ONNX** verifiers (`pytest 6/6 PASS`)
 - `assets/*.jpg` — 1080p60 MuJoCo studio frames (QC52 auto-docking & power-off drop mitigation split-screen)
 
 ## Benchmark Summary (MuJoCo 1 ms Simulation · 20-Seed Closed-Loop)
